@@ -1,14 +1,11 @@
 # IntelliJ project files
 .idea
 
-# Node modules
-node_modules
-
-# JavaScript generated files
-js
-
 # Environment variables
 .env
+
+# Build output
+target/
 
 # Log
 *.log

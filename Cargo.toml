@@ -1,0 +1,20 @@
+[package]
+name = "nachoverdon-watcher"
+version = "0.1.0"
+edition = "2021"
+description = "Watch Slippi replays, render the latest match with SLP2SVG and update the profile repository."
+license = "MIT"
+
+[[bin]]
+name = "nachoverdon-watcher"
+path = "src/main.rs"
+
+[dependencies]
+ksni = { version = "0.3.9", features = ["blocking"] }
+slp2svg = { path = "../SLP2SVG" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
