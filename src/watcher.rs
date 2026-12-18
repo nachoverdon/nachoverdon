@@ -100,18 +100,30 @@ impl Watcher {
 
         if !self.initialized {
             self.initialized = true;
-            // Ignore the existing backlog except for the newest replay, which
-            // is rendered once it has been stable for stability_ms.
-            if let Some(newest) = scanned.first() {
-                for file in scanned.iter().skip(1) {
+            // On startup, mark the existing backlog handled and render the
+            // newest complete replay that matches the account filter (skipping
+            // e.g. a newer CPU/unmatched replay).
+            if !scanned.is_empty() {
+                for file in &scanned {
                     self.handled
                         .insert(file.path.clone(), file.fingerprint.clone());
                 }
                 println!(
-                    "[watcher] Startup baseline: {} replay file(s); newest is {}",
-                    scanned.len(),
-                    newest.path.display()
+                    "[watcher] Startup scan: {} existing replay file(s)",
+                    scanned.len()
                 );
+                for file in &scanned {
+                    match self.process_candidate(&file.path) {
+                        Ok(true) => break,
+                        Ok(false) => {}
+                        Err(error) => {
+                            eprintln!(
+                                "[watcher] Failed to process {}: {error}",
+                                file.path.display()
+                            );
+                        }
+                    }
+                }
             }
             return Ok(());
         }
@@ -177,9 +189,21 @@ impl Watcher {
                     .unwrap_or(false)
             });
             if !matches {
+                let available = model
+                    .players
+                    .iter()
+                    .filter_map(|player| player.connect_code.as_deref())
+                    .collect::<Vec<_>>()
+                    .join(", ");
                 println!(
-                    "[watcher] Skipping {}: no player matches SLIPPI_ACCOUNTS",
-                    path.display()
+                    "[watcher] Skipping {}: no player matches SLIPPI_ACCOUNTS ({}); found: {}",
+                    path.display(),
+                    self.config.accounts.join(", "),
+                    if available.is_empty() {
+                        "none".to_string()
+                    } else {
+                        available
+                    }
                 );
                 return Ok(false);
             }
