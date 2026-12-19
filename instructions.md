@@ -1,7 +1,7 @@
 # Requirements
 
 - Rust (stable, 1.80 or newer)
-- [SLP2SVG](../SLP2SVG) checked out next to this repository (the watcher uses it as a path dependency)
+- [SLP2SVG](../SLP2SVG) checked out next to this repository (the watcher uses it as a path dependency). Currently unreleased.
 
 # Build
 
