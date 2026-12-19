@@ -19,7 +19,7 @@ cp .env.example .env
 # Run
 
 ```bash
-./target/release/nachoverdon-watcher
+./target/release/slp2svg-watcher
 ```
 
 The watcher appears as a tray icon in Omarchy's system tray (it uses the standard
@@ -31,7 +31,7 @@ started from elsewhere. To start it automatically with Hyprland/Omarchy, add
 it to `~/.config/hypr/autostart.lua`:
 
 ```lua
-o.launch_on_start((os.getenv("HOME") or "") .. "/Projects/nachoverdon/target/release/nachoverdon-watcher")
+o.launch_on_start((os.getenv("HOME") or "") .. "/Projects/nachoverdon/target/release/slp2svg-watcher")
 ```
 
 When a new completed `.slp` replay appears, the watcher renders it with SLP2SVG

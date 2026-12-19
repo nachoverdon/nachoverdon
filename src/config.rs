@@ -95,7 +95,7 @@ impl Config {
                     get("HOME").map(|home| resolve_path(&cwd, &home).join(".local").join("state"))
                 })
                 .unwrap_or_else(|| cwd.clone());
-            state_root.join("nachoverdon-watcher").join("enabled")
+            state_root.join("slp2svg-watcher").join("enabled")
         };
 
         Ok(Self {

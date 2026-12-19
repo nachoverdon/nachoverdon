@@ -1,12 +1,12 @@
 [package]
-name = "nachoverdon-watcher"
+name = "slp2svg-watcher"
 version = "0.1.0"
 edition = "2021"
 description = "Watch Slippi replays, render the latest match with SLP2SVG and update the profile repository."
 license = "MIT"
 
 [[bin]]
-name = "nachoverdon-watcher"
+name = "slp2svg-watcher"
 path = "src/main.rs"
 
 [dependencies]

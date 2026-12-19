@@ -17,7 +17,7 @@ impl Tray for WatcherTray {
     const MENU_ON_ACTIVATE: bool = true;
 
     fn id(&self) -> String {
-        "nachoverdon-slp2svg-watcher".to_string()
+        "slp2svg-watcher".to_string()
     }
 
     fn title(&self) -> String {

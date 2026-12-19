@@ -312,7 +312,7 @@ mod tests {
     #[test]
     fn ignores_changes_when_output_matches() {
         let dir =
-            std::env::temp_dir().join(format!("nachoverdon-watcher-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("slp2svg-watcher-test-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         let state = dir.join("enabled");
